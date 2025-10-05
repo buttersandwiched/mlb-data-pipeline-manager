@@ -1,0 +1,685 @@
+:root {
+  --baseball-white: #F5F5F5;
+  --baseball-red: #800020;
+  --glove-leather: #A0522D;
+  --grass-green: #006400;
+  --dirt-brown: #8B4513;
+  --scoreboard-bg: #111111;
+  --scoreboard-text: #FFFFFF;
+}
+
+/* Add this to your existing style.css */
+.hidden {
+    display: none;
+}
+
+body {
+  padding: 50px;
+  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+
+a {
+  color: #00B7FF;
+}
+.button-div {
+  text-align: center;
+}
+
+/* Baseball-themed Button - Stitched */
+.baseball-button-stitched {
+  display: flex;
+  padding: 10px 20px;
+  color: black;
+  border: whitesmoke;
+  border-radius: 5px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 1em;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  flex-direction: column;    /* Stack children vertically */
+  margin-bottom: 20px;
+}
+
+.baseball-button-stitched:hover {
+  background-color: #6BACE4;
+  color: #ffffff;
+  border-color: #0c2c56; /* Navy border on hover */
+}
+
+.baseball-button-stitched:active {
+  transform: translateY(1px);
+}
+
+
+/* Baseball-themed Table */
+.baseball-table {
+  border-collapse: collapse; /* Make the table borders collapse for a cleaner look */
+  width: 100%;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; /* A classic, easy-to-read font */
+  border: 2px solid #27251f; /* Dark border resembling a baseball seam */
+  box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+}
+
+/* Table Header (th) */
+.baseball-table th {
+  background-color: #0c2340; /* Navy blue - a common baseball uniform color */
+  color: white; /* Contrasting white text for readability */
+  padding: 12px 15px;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Table Rows (tr) */
+.baseball-table tr {
+  background-color: #c4deba; /* Off-white, like a baseball's color */
+}
+
+/* Alternate Row Colors for a "Pinstripe" Effect */
+.baseball-table tr:nth-of-type(even) {
+  background-color: #acd19e; /* Slightly darker shade for alternating rows, reminiscent of pinstripes */
+}
+
+/* Table Data (td) */
+.baseball-table td {
+  padding: 10px 15px;
+  border-bottom: 1px dashed #c4ced4; /* Light gray dashed line, like stitches on a baseball */
+  color: #27251f; /* Dark text for contrast against the lighter row colors */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.baseball-table tr.expanded td {
+  white-space: normal; /* Allow text to wrap */
+  overflow: visible;   /* Make overflow visible */
+  text-overflow: initial; /* Remove ellipsis */
+  height: auto !important; /* Ensure row height adjusts automatically */
+}
+
+/* Optional: Add a visual cue when a row is expanded */
+.baseball-table tr.expanded {
+    background-color: #f0f8ff; /* Light blue background */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Subtle shadow */
+}
+
+/* Hover Effect for Rows */
+.baseball-table tr:hover {
+  background-color: #C1A68C; /* Lighter blue on hover, like a sky or a field accent */
+  cursor: pointer;
+}
+
+/* Optional: Emphasize the first column (e.g., player names) */
+.baseball-table td:first-child {
+  font-weight: bold;
+}
+
+/* Optional: Style for a "home run" row */
+.baseball-table .home-run {
+  background-color: #c33b3b; /* Red color to highlight a "home run" or important row */
+  color: white;
+  font-weight: bold;
+}
+
+/* Baseball-themed Delete Button */
+.baseball-delete-button {
+  background-color: #d50032; /* Red, often used for delete actions or a baseball team color */
+  color: white;
+  border: 1px dashed white; /* Dashed white border, like stitching on a baseball */
+  padding: 6px 12px;
+  border-radius: 4px; /* Slightly rounded corners */
+  font-family: "Arial", sans-serif;
+  font-size: 0.9em;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  width: 80px; /* Consistent width */
+  text-align: center;
+}
+
+.baseball-delete-button:hover {
+  background-color: #bd3039; /* Darker red on hover */
+  border-color: #ccc; /* Lighter border on hover */
+}
+
+.baseball-delete-button:active {
+  transform: translateY(1px); /* Briefly depress on click */
+}
+
+/* Pagination Container */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Vertically align items in the middle */
+  margin-top: 20px;
+  gap: 10px; /* Space between buttons and page info */
+}
+
+/* Pagination Buttons - inheriting baseball-button styles */
+.baseball-pagination-button {
+  background-color: #0c2c56; /* Navy blue */
+  color: white;
+  border: 1px solid #c4ced4; /* Light gray border */
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-family: "Arial", sans-serif;
+  font-size: 0.9em;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  min-width: 80px; /* Ensure consistent button size */
+  text-align: center;
+}
+
+.baseball-pagination-button:hover:not(:disabled) {
+  background-color: #bd3039; /* Red on hover */
+  border-color: #bd3039;
+}
+
+.baseball-pagination-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.baseball-pagination-button:disabled {
+  background-color: #e6e6e6; /* Lighter background for disabled */
+  color: #a0a0a0; /* Gray text for disabled */
+  cursor: not-allowed;
+  border-color: #ddd;
+}
+
+/* Page Information Text */
+.page-info {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 1em;
+  color: #27251f; /* Dark text */
+  font-weight: bold;
+}
+
+/* Baseball-themed Search Button */
+.player-search-button {
+  display: inline-block;
+  padding: 10px 18px; /* Slightly less padding than a standard button to hint at search size */
+  background-color: #9b7653; /* Red (like a baseball seam or team color) */
+  color: white; /* White text for contrast */
+  border: 1px solid #0c2c56; /* Navy blue border (like a team color) */
+  border-radius: 5px; /* Slightly rounded corners */
+  font-family: "Arial", sans-serif;
+  font-size: 0.95em;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.1s ease;
+  min-width: 80px; /* Ensure consistent button size */
+  text-transform: uppercase; /* Make text uppercase like some sports apparel */
+  letter-spacing: 0.5px; /* Add a little space between letters */
+}
+
+.player-search-button:hover {
+  background-color: #0c2c56; /* Navy blue on hover */
+  border-color: #bd3039; /* Red border on hover */
+  transform: translateY(-1px); /* Slight lift effect on hover */
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2); /* Subtle shadow on hover */
+}
+
+.player-search-button:active {
+  background-color: #a3272e; /* Darker red when clicked */
+  border-color: #0c2340; /* Darker navy border when clicked */
+  transform: translateY(0); /* Reset lift effect */
+  box-shadow: none; /* Remove shadow on click */
+}
+
+/* Baseball-themed Search Input - Stitched */
+.player-search-input {
+  width: 250px; /* Adjust width as needed */
+  padding: 10px 15px;
+  border: 2px dashed #d50032; /* Red dashed border for stitches */
+  border-radius: 5px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 1em;
+  color: #27251f;
+  background-color: #f6f0f0; /* Off-white, like a baseball's color */
+  /* You could even add a subtle background image here for a leather/stitching texture */
+  /* background-image: url('path/to/baseball-leather-texture.png'); */
+  /* background-size: cover; */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+.player-search-input::placeholder {
+  color: #888;
+}
+
+.player-search-input:focus {
+  border-color: #0c2c56; /* Navy border on focus */
+  outline: none;
+  box-shadow: 0 0 5px rgba(12, 44, 86, 0.5); /* Subtle navy glow on focus */
+}
+
+/* General Navbar Styles */
+.baseball-navbar {
+    background-color: #6BACE4; /* Dark Navy Blue */
+    overflow: hidden;
+    display: flex; /* Use flexbox for alignment */
+    justify-content: space-between; /* Space out brand and links */
+    align-items: center; /* Vertically align items */
+    padding: 10px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    width: 100%; /* Ensure it spans the full width */
+    position: sticky; /* Make it stick to the top */
+    top: 0;
+    z-index: 1000; /* Ensure it's above other content */
+}
+
+.navbar-brand {
+    color: white;
+    font-size: 1.5em;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 10px 15px;
+}
+
+.navbar-links a {
+    float: left;
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.navbar-links a:hover {
+    background-color: #E81828; /* Red on hover */
+    color: white;
+}
+
+.navbar-links a.active {
+    background-color: #6F263D; /* Brighter red for active page */
+    color: white;
+}
+
+/* Hamburger icon for responsiveness */
+.baseball-navbar .icon {
+    display: none; /* Hidden by default on larger screens */
+    color: white;
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 14px 16px;
+}
+
+/* Responsive Navbar Styles */
+@media screen and (max-width: 768px) {
+    .baseball-navbar .navbar-links a:not(.icon) {
+        display: none; /* Hide standard links */
+    }
+    .baseball-navbar .icon {
+        display: block; /* Show hamburger icon */
+    }
+    .baseball-navbar {
+        flex-wrap: wrap; /* Allow items to wrap */
+        align-items: flex-start; /* Align items to top when wrapped */
+    }
+}
+
+/* When the responsive class is added by JavaScript */
+@media screen and (max-width: 768px) {
+    .baseball-navbar .navbar-links.responsive {
+        position: relative;
+        width: 100%; /* Take full width when responsive */
+        display: block; /* Display links as a block */
+        text-align: left;
+    }
+
+    .baseball-navbar .navbar-links.responsive a {
+        float: none;
+        display: block;
+        text-align: left;
+        padding-left: 20px;
+    }
+
+    .baseball-navbar .navbar-links.responsive .icon {
+        position: absolute;
+        right: 10px;
+        top: 0;
+    }
+}
+
+/* Content section styling (for the pages themselves) */
+.content-section {
+    padding: 20px;
+    margin-top: 20px; /* Space below the sticky navbar */
+}
+
+/* etl Card */
+.etl-card {
+  background-color: white;
+  border: 3px solid #E81828;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin-top: 25px;
+  width: fit-content; /* Make the div only as wide as its content */
+  display: flex;
+  flex-direction: column;
+}
+
+.etl-card h2 {
+  font-family: 'Anton', sans-serif;
+  margin-top: 0;
+  justify-content: center;
+}
+
+
+.play-button, .pause-button, .stop-button {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  background-color: #FFC52F;
+  border: 2px solid var(--dirt-brown);
+  padding: 0.75rem 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+  text-transform: uppercase;
+  transition: all 0.2s ease-in-out;
+}
+.play-button:hover {
+  background-color: #004a00;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.log-btn {
+    /* Use a high-contrast theme color for the border */
+    border: 2px solid #002d62;
+    color: #002d62;
+    background-color: transparent; /* Transparent background by default */
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-family: 'Anton', sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    margin-left: 0; /* Space it out from the download button */
+}
+
+/* Hover state for the secondary button */
+.log-btn:hover {
+    background-color: #6BACE4; /* Fill with the blue theme color on hover */
+    color: black;
+}
+
+
+/* Style the date input field */
+.input-date {
+  font-size: 1rem;
+  color: #333;
+}
+
+/* Styling the native calendar icon for a consistent look */
+.input-date::-webkit-calendar-picker-indicator {
+  filter: invert(0.5) sepia(1) saturate(5) hue-rotate(330deg); /* Adjusts icon color */
+  cursor: pointer;
+}
+
+.input-date::before {
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #888;
+}
+
+/* Inherit fonts from the parent theme */
+.lineup-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* IE10+/Edge */
+  user-select: none; /* Standard */
+}
+
+/* Hide the native checkbox input */
+.lineup-item input[type="checkbox"] {
+  display: none;
+}
+
+/* Style the custom label as a baseball */
+.lineup-item .baseball-check {
+  display: inline-block;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  margin-right: 15px;
+  background-color: #f5f5f5; /* Pinstripe white */
+  border: 2px solid #ccc;
+  border-radius: 50%; /* Rounded shape */
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease-in-out;
+}
+
+/* Base styling for the checkmark (hidden by default) */
+.lineup-item .baseball-check::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 15px;
+  height: 15px;
+  background-color: var(--grass-green); /* Green for success */
+  border-radius: 50%;
+  transition: transform 0.2s ease-in-out;
+}
+
+/* Base styling for the "stitching" (visible by default) */
+.lineup-item .baseball-check::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 25px;
+  height: 25px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25"><path fill="none" stroke="%23B22222" stroke-width="2" d="M12.5 2.5a10 10 0 0 1 0 20M12.5 2.5a10 10 0 0 0 0 20" /></svg>'); /* Simple SVG for stitching */
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 1;
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* When the checkbox is selected */
+.lineup-item input[type="checkbox"]:checked + .baseball-check {
+  border-color: var(--grass-green);
+  box-shadow: 0 0 10px rgba(0, 100, 0, 0.5);
+}
+
+/* Make the checkmark visible when checked */
+.lineup-item input[type="checkbox"]:checked + .baseball-check::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Hide the stitching when checked */
+.lineup-item input[type="checkbox"]:checked + .baseball-check::after {
+  opacity: 0;
+}
+
+/* Focus style for accessibility */
+.lineup-item input[type="checkbox"]:focus + .baseball-check {
+  outline: 2px solid var(--glove-leather);
+  outline-offset: 2px;
+}
+
+/* Label text style */
+.lineup-item .player-name-label {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 400;
+  color: #333;
+}
+
+/* Container for each form field */
+.date-entry {
+  margin-bottom: 1rem;
+}
+
+.dates-label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: #555;
+}
+
+/* For the status container */
+.pipeline-status {
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 15px;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+    display: flex; /* Use flexbox to align content and baseball */
+    align-items: center;
+    justify-content: center;
+}
+
+/* Base style for the "running" state */
+.pipeline-status.running {
+    background-color: #fff8e1; /* A soft yellow for a "working" state */
+    color: #8a6d3b;
+    border: 1px solid #ffe699;
+}
+
+/* Base style for the "completed" (success) state */
+.pipeline-status.completed {
+    background-color: #e8f5e9; /* A soft green for success */
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+/* Base style for the "error" state */
+.pipeline-status.error {
+    background-color: #ffebee; /* A soft red for errors */
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+}
+
+/* ------------------------------------- */
+/* --- Spinning Baseball Animation --- */
+/* ------------------------------------- */
+
+.pipeline-status.running::before {
+    content: ''; /* Must be set for pseudo-element to appear */
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    margin-right: 15px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    position: relative;
+    overflow: hidden;
+    animation: spin 1s linear infinite; /* Apply the spin animation */
+
+    /* Apply both the white background AND the red seams here */
+    background: #fff;
+    background-image: radial-gradient(circle, transparent 30%, #a50021 30%, #a50021 32%, transparent 32%),
+                      radial-gradient(circle, transparent 30%, #a50021 30%, #a50021 32%, transparent 32%);
+    background-size: 100% 200%; /* Only show one seam initially */
+    background-position: 0 0, 0 100%; /* Position the two gradients */
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* For completed and error states, keep the checkmark or X */
+.pipeline-status.completed::before {
+    content: "✓"; /* Checkmark for success */
+    margin-right: 10px;
+    color: #2e7d32;
+}
+
+.pipeline-status.error::before {
+    content: "✗"; /* X for error */
+    margin-right: 10px;
+    color: #c62828;
+}
+
+.pipeline-sections-wrapper {
+    display: flex;             /* Make the parent a flex container */
+    flex-wrap: wrap;           /* Allow items to wrap to the next row if needed */
+    justify-content: left; /* Distribute items with space in between */
+    gap: 20px;                 /* Adds a consistent gap between items */
+}
+
+/* --- Log Viewer Modal --- */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 10; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.7); /* Darken the background to focus on the modal */
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #2b2b2b; /* Dark theme for the modal */
+    color: #eee;
+    padding: 20px;
+    border: 3px solid #002d62; /* Baseball blue border */
+    border-radius: 10px;
+    width: 90%; /* Responsive width */
+    max-width: 800px; /* Max width for larger screens */
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    position: relative;
+}
+
+.close-btn {
+    color: #fff;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    line-height: 1; /* Adjust to better position the 'x' */
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #E81828; /* Accent red for hover */
+}
+
+#log-viewer-title {
+    color: #fff;
+    margin-top: 0;
+    padding-right: 40px; /* Make space for the close button */
+}
+
+#log-viewer-body {
+    background-color: #1c1c1c; /* Even darker background for the code block */
+    color: #b0c4de; /* Softer text color for readability */
+    padding: 15px;
+    border-radius: 5px;
+    white-space: pre-wrap; /* Preserves formatting and wraps text */
+    font-family: 'Courier New', Courier, monospace; /* Monospaced font for code */
+    max-height: calc(80vh - 100px); /* Adjust height based on modal */
+    overflow-y: auto;
+}

@@ -1,0 +1,52 @@
+<div class="content-section" id="players-section" style="display: none;">
+    <h2>Raw Play Data</h2>
+</div>
+
+<nav class="baseball-navbar">
+    <a href="#" class="navbar-brand">MLB Fantasy API</a>
+    <div class="navbar-links" id="navbarLinks">
+        <a href="/" class="nav-item">Home</a>
+        <a href="/player" class="nav-item">Players</a>
+        <a href="/schedule" class="nav-item">Schedule</a>
+        <a href="/game" class="nav-item">Games</a>
+        <a href="/play" class="nav-item active">Plays</a>
+        <a href="javascript:void(0);" class="icon" onclick="toggleNavbar()">
+            <i class="fa fa-bars"></i>
+        </a>
+    </div>
+</nav>
+
+    <div>
+        <input  class='player-search-input' type="text" id="searchInput" placeholder="Search plays..." title="Type in a player name">
+        <button class="player-search-button" id="searchButton">Clear Search</button>
+
+    </div>
+    <table class=baseball-table id="dataTable">
+        <thead>
+            <tr>
+                <th>id</th>
+                <th>plays</th>
+                <th>Created Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each playData}}
+                <div id={{this.gamePk}}>
+            <tr data-player-id={{this.gamePk}}>
+                <td>{{this.gamePk}}</td>
+                <td>{{this.plays}}</td>
+                <td>{{this._createdAt}}</td>
+                <td>
+                    <button class="baseball-delete-button" data-id={{this.id}}>Delete</button>
+                </td>
+            </tr>
+                </div>
+            {{/each}}
+        <script src="./javascripts/frontend.js"></script>
+        </tbody>
+    </table>
+    <div class="pagination-container">
+      <button id="prevPage">&laquo; Prev</button>
+      <span id="pageNumbers"></span>
+      <button id="nextPage">Next &raquo;</button>
+    </div>

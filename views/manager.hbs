@@ -1,0 +1,91 @@
+<nav class="baseball-navbar">
+    <a href="#" class="navbar-brand">MLB Fantasy Pipeline Manager</a>
+    <div class="navbar-links" id="navbarLink">
+        <a href="/" class="nav-item active">Manage</a>
+        <a href="/" class="nav-item">Review</a>
+        <a href="/" class="nav-item">Schedule</a>
+        <a href="javascript:void(0);" class="icon" onclick="toggleNavbar()">
+            <i class="fa fa-bars"></i>
+        </a>
+    </div>
+</nav>
+
+<div class="pipeline-sections-wrapper">
+   <div class="etl-card">
+      <h2>Ingestion Layer</h2>
+         <form id="ingest-raw-data-form">
+                <div class="button-div">
+          <button type="submit" class="baseball-button-stitched" id="execute-raw-data-pipeline-btn">Execute Pipeline</button>
+      </div>
+            <label class="lineup-item">
+               <input type="checkbox" name="getTeams" value="true">
+               <span class="baseball-check"></span>
+               <span class="player-name-label">Teams</span>
+            </label>
+            <label class="lineup-item">
+               <input type="checkbox" name="getPlays" value="true">
+               <span class="baseball-check"></span>
+               <span class="player-name-label">Live Plays</span>
+            </label>
+        <label class="lineup-item">
+          <input type="checkbox" name="getSchedules" value="true">
+          <span class="baseball-check"></span>
+          <span class="player-name-label">Schedules</span>
+        </label>
+          <label for="start-date" class="dates-label"> Start Date:</label>
+          <input type="date" id="start-date" class="input-date" name="startDate" />
+      </form>
+      <div id="raw-pipeline-status" class="pipeline-status hidden"></div>
+       <div>
+            <button id="review-raw-pipeline-btn" class="log-btn hidden"> View Logs</button>
+       </div>
+    </div>
+
+    <div class="etl-card">
+        <h2>Curated Layer</h2>
+      <form id="update-curated-data-form">
+            <div class="button-div">
+          <button type="submit" class="baseball-button-stitched" id="execute-curated-data-pipeline-btn">Execute Pipeline</button>
+      </div>
+       <div>
+        <label class="lineup-item">
+          <input type="checkbox" name="Teams" value="true">
+          <span class="baseball-check"></span>
+          <span class="player-name-label">Teams</span>
+        </label>
+      </div>
+      <div>
+        <label class="lineup-item">
+          <input type="checkbox" name="Plays" value="true">
+          <span class="baseball-check"></span>
+          <span class="player-name-label">Live Plays</span>
+        </label>
+      </div>
+       <div>
+        <label class="lineup-item">
+          <input type="checkbox" name="Players" value="true">
+          <span class="baseball-check"></span>
+          <span class="player-name-label">Players</span>
+        </label>
+      </div>
+       <div>
+        <label class="lineup-item">
+          <input type="checkbox" name="Schedules" value="true">
+          <span class="baseball-check"></span>
+          <span class="player-name-label">Schedules</span>
+        </label>
+      </div>
+      </form>
+      <div id="curated-pipeline-status" class="pipeline-status hidden">
+              <button id="review-curated-pipeline-btn" class="button-div hidden"> View Logs</button>
+      </div>
+    </div>
+</div>
+
+<div id="log-viewer-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h3 id="log-viewer-title">Pipeline Log</h3>
+        <pre id="log-viewer-body"></pre>
+    </div>
+</div>

@@ -1,0 +1,53 @@
+<nav class="baseball-navbar">
+    <a href="#" class="navbar-brand">MLB Fantasy API</a>
+    <div class="navbar-links" id="navbarLinks">
+        <a href="/" class="nav-item">Home</a>
+        <a href="/player" class="nav-item">Players</a>
+        <a href="/schedule" class="nav-item active">Schedule</a>
+        <a href="/game" class="nav-item">Games</a>
+        <a href="/play" class="nav-item">Plays</a>
+        <a href="javascript:void(0);" class="icon" onclick="toggleNavbar()">
+            <i class="fa fa-bars"></i>
+        </a>
+    </div>
+</nav>
+<div class="content-section" id="players-section" style="display: none;">
+    <h2>Raw Games Data</h2>
+</div>
+<div>
+    <input  class='player-search-input' type="text" id="searchInput" placeholder="Search Schedule..." title="Type in a game pk">
+</div>
+<table class=baseball-table id="dataTable" style="width: 100%; table-layout: fixed;">
+    <thead>
+        <tr data-player-id={{this.date}}>
+            <th>date</th>
+            <th>Number of Items</th>
+            <th>Number of Events</th>
+            <th>Number of Games</th>
+            <th>Number of Games In Progress</th>
+            <th>Games</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each scheduleData}}
+            <tr data-player-id={{this.date}}>
+                <td>{{this.date}}</td>
+                <td>{{this.totalItems}}</td>
+                <td>{{this.totalEvents}}</td>
+                <td>{{this.totalGames}}</td>
+                <td>{{this.totalGamesInProgress}}</td>
+                <td>{{this.games}}</td>
+                <td>{{this._createdAt}}</td>
+                <td>
+                    <button class="baseball-delete-button" data-id={{this.id}}>Delete</button>
+                </td>
+            </tr>
+        {{/each}}
+        <script src="./javascripts/pagination.js"></script>
+    </tbody>
+</table>
+<div class="pagination-container">
+    <button id="prevPage">&laquo; Prev</button>
+    <span id="pageNumbers"></span>
+    <button id="nextPage">Next &raquo;</button>
+</div>
